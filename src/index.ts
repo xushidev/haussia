@@ -3,8 +3,10 @@ import path from 'node:path';
 import {
     ChatInputCommandInteraction,
     Client,
+    ClientEvents,
     Collection,
     GatewayIntentBits,
+    Message,
     SlashCommandBuilder,
 } from 'discord.js';
 import config from '../config.json' with { type: 'json' };
@@ -28,7 +30,7 @@ export interface Command {
         args,
     }: {
         interaction?: ChatInputCommandInteraction;
-        message?: ChatInputCommandInteraction;
+        message?: Message;
         args?: string[];
     }) => Promise<void>;
 }
@@ -82,11 +84,11 @@ for (const file of events_files) {
     const file_path: string = path.join(event_folder_path, file);
     import(file_path).then(({ default: event }) => {
         if (event.once) {
-            client.once(event.name, (...args: string[]) =>
+            client.once(event.name, (...args: ClientEvents[]) =>
                 event.execute(...args),
             );
         } else {
-            client.on(event.name, (...args: string[]) =>
+            client.on(event.name, (...args: ClientEvents[]) =>
                 event.execute(...args),
             );
         }
