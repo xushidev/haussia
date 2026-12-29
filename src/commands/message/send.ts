@@ -39,14 +39,18 @@ export default {
             try {
                 // don't do anything if the member doesn't have enough permissions
                 if (!(await check_permissions(interaction))) return;
-                const channel: GuildChannel | null =
-                    interaction.options.getChannel('channel');
-                const msg: string | null =
-                    interaction.options.getString('message');
+                const channel: GuildChannel = interaction.options.getChannel(
+                    'channel',
+                    true,
+                );
+                const msg: string = interaction.options.getString(
+                    'message',
+                    true,
+                );
                 // if the channel: doesn't exist or the bot can't send messages there
                 // or if the message content is empty
                 // then just idnore it
-                if (!channel || !channel.isSendable() || !msg) return;
+                if (!channel.isSendable()) return;
                 await channel.send(msg);
                 await interaction.reply({
                     content: 'Message sent!',
@@ -55,7 +59,7 @@ export default {
             } catch (error) {
                 console.error('[ERROR]: ', error);
                 await interaction.reply({
-                    content: 'Error in sending the message',
+                    content: 'Error in running the command',
                     flags: MessageFlags.Ephemeral,
                 });
             }
