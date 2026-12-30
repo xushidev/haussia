@@ -1,11 +1,11 @@
 import {
-  Channel,
   ChatInputCommandInteraction,
   Client,
   Message,
   MessageFlags,
   SlashCommandBuilder,
 } from 'discord.js';
+import type { Channel } from 'discord.js';
 import check_permissions from '../../utils/perms.ts';
 
 export default {
