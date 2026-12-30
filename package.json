@@ -1,33 +1,34 @@
 {
-    "name": "haussia",
-    "version": "0.1.3",
-    "description": "",
-    "keywords": [
-        "DiscordJS",
-        "Discord-bot"
-    ],
-    "repository": {
-        "type": "git",
-        "url": "https://codeberg.org/Xushi/haussia.git"
-    },
-    "license": "ISC",
-    "author": "Xushi",
-    "type": "module",
-    "main": "index.ts",
-    "scripts": {
-        "start": "node src/index.ts",
-        "deploy::dev": "node src/deploy/cmd.ts",
-        "deploy::prod": "node src/deploy/cmd-global.ts"
-    },
-    "dependencies": {
-        "@keyv/sqlite": "^4.0.8",
-        "discord.js": "^14.29.0",
-        "keyv": "^5.6.0"
-    },
-    "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "eslint": "^10.17.0",
-        "typescript": "^6.0.3",
-        "typescript-eslint": "^8.77.0"
-    }
+  "name": "haussia",
+  "version": "0.1.3",
+  "description": "",
+  "keywords": [
+    "DiscordJS",
+    "Discord-bot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/Xushi/haussia.git"
+  },
+  "license": "ISC",
+  "author": "Xushi",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "deploy::dev": "node src/deploy/cmd.ts",
+    "deploy::prod": "node src/deploy/cmd-global.ts",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@keyv/sqlite": "^4.0.8",
+    "discord.js": "^14.29.0",
+    "keyv": "^5.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
 }

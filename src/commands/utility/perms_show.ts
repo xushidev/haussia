@@ -1,5 +1,4 @@
 import {
-  APIRole,
   ChatInputCommandInteraction,
   Guild,
   Message,
@@ -7,6 +6,7 @@ import {
   Role,
   SlashCommandBuilder,
 } from 'discord.js';
+import type { APIRole } from 'discord.js';
 import check_permissions from '../../utils/perms.ts';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ import KeyvSqlite from '@keyv/sqlite';
 
 const db_path: string = path.resolve(
   import.meta.dirname,
-  '../data/roles.sqlite',
+  '../../data/roles.sqlite',
 );
 try {
   fs.writeFileSync(db_path, '');
